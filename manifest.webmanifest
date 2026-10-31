@@ -1,9 +1,9 @@
 {
-  "id": "./?pocket=2",
+  "id": "/Pocket-app/",
   "name": "Pocket",
   "short_name": "Pocket",
   "description": "Track where your monthly pocket money goes.",
-  "start_url": "./?pocket=2",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
