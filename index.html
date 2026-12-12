@@ -252,7 +252,7 @@ async function initDb(){
     db=dbx; docRef=db.collection('data/users/'+id).doc('state');
     let remote=null;
     await Promise.race([(async()=>{const snap=await docRef.get();remote=snap&&(typeof snap.data==='function'?snap.data():snap);})(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
-    if(remote&&remote.entries&&(remote.updatedAt||0)>=(S.updatedAt||0)){S=normalize(remote);saveLocal();render()}
+    if(remote&&remote.entries&&(remote.updatedAt||0)>=(S.updatedAt||0)){S=normalize(remote);saveLocal();viewYM=curP();render()}
     else if(S.entries.length||S.updatedAt){await flush()}
     setSync(true);
   }catch(e){setSync(false)}
@@ -620,10 +620,10 @@ document.getElementById('fab').innerHTML=ic('plus');
 const navB=document.querySelectorAll('.nav button');
 navB[0].innerHTML=ic('house')+'Home';navB[1].innerHTML=ic('chart-pie')+'Stats';navB[2].innerHTML=ic('gear')+'Settings';
 
-loadLocal();render();initDb();
+loadLocal();viewYM=curP();render();initDb();
 if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 // roll over to the new month automatically if the app stays open
-setInterval(()=>{if(viewYM>curP())viewYM=curP();},60000);
+setInterval(()=>{if(viewYM>curP()){viewYM=curP();render();}},60000);
 </script>
 </body>
 </html>
